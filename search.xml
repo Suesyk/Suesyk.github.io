@@ -242,31 +242,6 @@
     
     
     <entry>
-      <title>FPGA学习册</title>
-      <link href="/2024/03/01/FPGA/"/>
-      <url>/2024/03/01/FPGA/</url>
-      
-        <content type="html"><![CDATA[<p> 设计步骤 </p><ol><li>设计定义</li><li>设计输入：写代码+分析</li><li>分析综合 (EDA、Vivado、Quartus):定义&gt;例化&gt;激励信号</li><li>功能仿真(Modelsim)</li><li>布局布线(Vivado, Quartus)</li><li>分析性能(时序仿真Modelsim、静态时序分析)</li><li>板级调试</li></ol><p>专用名词<br>暂时无法在飞书文档外展示此内容<br>快捷键<br>暂时无法在飞书文档外展示此内容<br> Verilog<br>Module<br>module 与文件名称保持一致();</p><p>endmodule<br>连续赋值语句assign<br>a == b //判断ab是否相等<br>条件？a:b //成立选a,不成立选b<br>assign<br>//作用：持续驱动wire信号<br>//不能描述时序逻辑<br><code>timescale</code>timescale 1ns/1ns<br>//定义延时时间单位  延时单位/延时精度<br>//#数字 —&gt;数字×延时单位÷延时精度=整数<br>//也就意味着eg.1ns/1ps —&gt;#数字就可以小数点写出三位来最多<br>例化<br>mux2 mux2_inst0(<br>    .a(S0),<br>    .b(S1),<br>    .sel(S2),<br>    .out(mux2_out)<br>);<br>//调用已经定义好的子模块（端口）<br>//.:准备例化<br>//(S0):a和S0端口连接<br>//例化放在定义之后<br>Reg<br>reg S0;<br>reg S1;<br>reg S2;<br>//定义信号发生器的三个输出端口<br>WIRE<br>wire mux2_out;<br>//out只看高低电平时候所以只连一根导线就行<br>initial<br>initial begin//在t=0时刻只执行一次的块代码<br>    S2 = 0; S1 = 0; S0 = 0;</p><pre><code>#20;//20个延时单位过后。#只用于仿真S2 = 0; S1 = 0; S0 = 1;#20;S2 = 0; S1 = 1; S0 = 0;#20;S2 = 0; S1 = 1; S0 = 1;#20;S2 = 1; S1 = 0; S0 = 0;#20;S2 = 1; S1 = 0; S0 = 1;#20;S2 = 1; S1 = 1; S0 = 0;#20;S2 = 1; S1 = 1; S0 = 1;#20;</code></pre><p>end<br>注意事项</p><ol><li>vivado 不支持空格，特殊字符</li><li>芯片型号-数字：信号传输速度等级（1frist）</li><li>Verilog 区分大小写</li><li>端口列表用，作为间隔          最后一个端口后无，     （）后补；</li><li>“non-printable”问题：出现中文字符</li><li>分析用 RTL ANALYSIS</li><li>对于tb文件来说不需要端口信号</li><li>仿真时候记得设置顶层，使用哪个约束文件就设哪个target</li><li>vivado仿真用SIMULATION</li><li>开发板开关上：USB接口供电；中：关；下：直流供、=</li><li></li></ol>]]></content>
-      
-      
-      <categories>
-          
-          <category> FPGA </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> FPGA </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>STM32第一部分学习——总结</title>
       <link href="/2023/09/01/lesson-1-19/"/>
       <url>/2023/09/01/lesson-1-19/</url>
@@ -799,6 +774,31 @@
         <content type="html"><![CDATA[]]></content>
       
       
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>FPGA笔记</title>
+      <link href="/2022/06/01/FPGA/"/>
+      <url>/2022/06/01/FPGA/</url>
+      
+        <content type="html"><![CDATA[<h1 id="FPGA笔记"><a href="#FPGA笔记" class="headerlink" title="FPGA笔记"></a>FPGA笔记</h1><h1 id="设计步骤"><a href="#设计步骤" class="headerlink" title="设计步骤"></a>设计步骤</h1><ol><li><p>设计定义</p></li><li><p>设计输入：写代码+分析</p></li><li><p>分析综合 (EDA、Vivado、Quartus):定义>例化>激励信号</p></li><li><p>功能仿真(Modelsim)</p></li><li><p>布局布线(Vivado, Quartus)</p></li><li><p>分析性能(时序仿真Modelsim、静态时序分析)</p></li><li><p>板级调试</p></li></ol><h1 id="专用名词"><a href="#专用名词" class="headerlink" title="专用名词"></a>专用名词</h1><h1 id="快捷键"><a href="#快捷键" class="headerlink" title="快捷键"></a>快捷键</h1><h1 id="Verilog"><a href="#Verilog" class="headerlink" title="Verilog"></a>Verilog</h1><h2 id="Module"><a href="#Module" class="headerlink" title="Module"></a>Module</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line"><span class="keyword">module</span> 与文件名称保持一致();</span><br><span class="line"></span><br><span class="line"><span class="keyword">endmodule</span></span><br></pre></td></tr></table></figure><h2 id="连续赋值语句assign"><a href="#连续赋值语句assign" class="headerlink" title="连续赋值语句assign"></a>连续赋值语句assign</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line">a == b <span class="comment">//判断ab是否相等</span></span><br><span class="line">条件？a:b <span class="comment">//成立选a,不成立选b</span></span><br><span class="line"><span class="keyword">assign</span></span><br><span class="line"><span class="comment">//作用：持续驱动wire信号</span></span><br><span class="line"><span class="comment">//不能描述时序逻辑</span></span><br></pre></td></tr></table></figure><h2 id="timescale"><a href="#timescale" class="headerlink" title="`timescale"></a>`timescale</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line"><span class="meta">`<span class="keyword">timescale</span> 1ns/1ns</span></span><br><span class="line"><span class="comment">//定义延时时间单位  延时单位/延时精度</span></span><br><span class="line"><span class="comment">//#数字 --&gt;数字×延时单位÷延时精度=整数</span></span><br><span class="line"><span class="comment">//也就意味着eg.1ns/1ps --&gt;#数字就可以小数点写出三位来最多</span></span><br></pre></td></tr></table></figure><h2 id="例化"><a href="#例化" class="headerlink" title="例化"></a>例化</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line">mux2 mux2_inst0(</span><br><span class="line">    <span class="variable">.a</span>(S0),</span><br><span class="line">    <span class="variable">.b</span>(S1),</span><br><span class="line">    <span class="variable">.sel</span>(S2),</span><br><span class="line">    <span class="variable">.out</span>(mux2_out)</span><br><span class="line">);</span><br><span class="line"><span class="comment">//调用已经定义好的子模块（端口）</span></span><br><span class="line"><span class="comment">//.:准备例化</span></span><br><span class="line"><span class="comment">//(S0):a和S0端口连接</span></span><br><span class="line"><span class="comment">//例化放在定义之后</span></span><br></pre></td></tr></table></figure><h2 id="Reg"><a href="#Reg" class="headerlink" title="Reg"></a>Reg</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line"><span class="keyword">reg</span> S0;</span><br><span class="line"><span class="keyword">reg</span> S1;</span><br><span class="line"><span class="keyword">reg</span> S2;</span><br><span class="line"><span class="comment">//定义信号发生器的三个输出端口</span></span><br></pre></td></tr></table></figure><h2 id="WIRE"><a href="#WIRE" class="headerlink" title="WIRE"></a>WIRE</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line"><span class="keyword">wire</span> mux2_out;</span><br><span class="line"><span class="comment">//out只看高低电平时候所以只连一根导线就行</span></span><br></pre></td></tr></table></figure><h2 id="initial"><a href="#initial" class="headerlink" title="initial"></a>initial</h2><figure class="highlight verilog"><table><tr><td class="code"><pre><span class="line"><span class="keyword">initial</span> <span class="keyword">begin</span><span class="comment">//在t=0时刻只执行一次的块代码</span></span><br><span class="line">    S2 = <span class="number">0</span>; S1 = <span class="number">0</span>; S0 = <span class="number">0</span>;</span><br><span class="line">    #<span class="number">20</span>;<span class="comment">//20个延时单位过后。#只用于仿真</span></span><br><span class="line">    S2 = <span class="number">0</span>; S1 = <span class="number">0</span>; S0 = <span class="number">1</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">0</span>; S1 = <span class="number">1</span>; S0 = <span class="number">0</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">0</span>; S1 = <span class="number">1</span>; S0 = <span class="number">1</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">1</span>; S1 = <span class="number">0</span>; S0 = <span class="number">0</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">1</span>; S1 = <span class="number">0</span>; S0 = <span class="number">1</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">1</span>; S1 = <span class="number">1</span>; S0 = <span class="number">0</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line">    S2 = <span class="number">1</span>; S1 = <span class="number">1</span>; S0 = <span class="number">1</span>;</span><br><span class="line">    #<span class="number">20</span>;</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure><h1 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h1><ol><li><p>vivado 不支持空格，特殊字符</p></li><li><p>芯片型号-数字：信号传输速度等级（1frist）</p></li><li><p>Verilog 区分大小写</p></li><li><p>端口列表用，作为间隔          最后一个端口后无，     （）后补；</p></li><li><p>“non-printable”问题：出现中文字符</p></li><li><p>分析用 RTL ANALYSIS</p></li><li><p>对于tb文件来说不需要端口信号</p></li><li><p>仿真时候记得设置顶层，使用哪个约束文件就设哪个target</p></li><li><p>vivado仿真用SIMULATION</p></li><li><p>开发板开关上：USB接口供电；中：关；下：直流供、=</p></li><li></li></ol>]]></content>
+      
+      
+      <categories>
+          
+          <category> FPGA </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> FPGA </tag>
+            
+        </tags>
       
     </entry>
     
