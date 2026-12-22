@@ -242,6 +242,31 @@
     
     
     <entry>
+      <title>FPGA学习册</title>
+      <link href="/2024/03/01/FPGA/"/>
+      <url>/2024/03/01/FPGA/</url>
+      
+        <content type="html"><![CDATA[<p> 设计步骤 </p><ol><li>设计定义</li><li>设计输入：写代码+分析</li><li>分析综合 (EDA、Vivado、Quartus):定义&gt;例化&gt;激励信号</li><li>功能仿真(Modelsim)</li><li>布局布线(Vivado, Quartus)</li><li>分析性能(时序仿真Modelsim、静态时序分析)</li><li>板级调试</li></ol><p>专用名词<br>暂时无法在飞书文档外展示此内容<br>快捷键<br>暂时无法在飞书文档外展示此内容<br> Verilog<br>Module<br>module 与文件名称保持一致();</p><p>endmodule<br>连续赋值语句assign<br>a == b //判断ab是否相等<br>条件？a:b //成立选a,不成立选b<br>assign<br>//作用：持续驱动wire信号<br>//不能描述时序逻辑<br><code>timescale</code>timescale 1ns/1ns<br>//定义延时时间单位  延时单位/延时精度<br>//#数字 —&gt;数字×延时单位÷延时精度=整数<br>//也就意味着eg.1ns/1ps —&gt;#数字就可以小数点写出三位来最多<br>例化<br>mux2 mux2_inst0(<br>    .a(S0),<br>    .b(S1),<br>    .sel(S2),<br>    .out(mux2_out)<br>);<br>//调用已经定义好的子模块（端口）<br>//.:准备例化<br>//(S0):a和S0端口连接<br>//例化放在定义之后<br>Reg<br>reg S0;<br>reg S1;<br>reg S2;<br>//定义信号发生器的三个输出端口<br>WIRE<br>wire mux2_out;<br>//out只看高低电平时候所以只连一根导线就行<br>initial<br>initial begin//在t=0时刻只执行一次的块代码<br>    S2 = 0; S1 = 0; S0 = 0;</p><pre><code>#20;//20个延时单位过后。#只用于仿真S2 = 0; S1 = 0; S0 = 1;#20;S2 = 0; S1 = 1; S0 = 0;#20;S2 = 0; S1 = 1; S0 = 1;#20;S2 = 1; S1 = 0; S0 = 0;#20;S2 = 1; S1 = 0; S0 = 1;#20;S2 = 1; S1 = 1; S0 = 0;#20;S2 = 1; S1 = 1; S0 = 1;#20;</code></pre><p>end<br>注意事项</p><ol><li>vivado 不支持空格，特殊字符</li><li>芯片型号-数字：信号传输速度等级（1frist）</li><li>Verilog 区分大小写</li><li>端口列表用，作为间隔          最后一个端口后无，     （）后补；</li><li>“non-printable”问题：出现中文字符</li><li>分析用 RTL ANALYSIS</li><li>对于tb文件来说不需要端口信号</li><li>仿真时候记得设置顶层，使用哪个约束文件就设哪个target</li><li>vivado仿真用SIMULATION</li><li>开发板开关上：USB接口供电；中：关；下：直流供、=</li><li></li></ol>]]></content>
+      
+      
+      <categories>
+          
+          <category> FPGA </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> FPGA </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>STM32第一部分学习——总结</title>
       <link href="/2023/09/01/lesson-1-19/"/>
       <url>/2023/09/01/lesson-1-19/</url>
