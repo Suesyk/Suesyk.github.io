@@ -504,7 +504,7 @@
   </url>
   
   <url>
-    <loc>http://example.com/tags/FPGA/</loc>
+    <loc>http://example.com/tags/%E7%AB%9E%E8%B5%9B%E8%AE%BA%E6%96%87/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -518,7 +518,7 @@
   </url>
   
   <url>
-    <loc>http://example.com/tags/%E7%AB%9E%E8%B5%9B%E8%AE%BA%E6%96%87/</loc>
+    <loc>http://example.com/tags/FPGA/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -553,14 +553,14 @@
   </url>
   
   <url>
-    <loc>http://example.com/tags/github/</loc>
+    <loc>http://example.com/tags/%E9%98%A1%E9%99%8C%E8%8C%B6%E6%97%85/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://example.com/tags/%E9%98%A1%E9%99%8C%E8%8C%B6%E6%97%85/</loc>
+    <loc>http://example.com/tags/github/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -576,7 +576,7 @@
   </url>
   
   <url>
-    <loc>http://example.com/categories/FPGA/</loc>
+    <loc>http://example.com/categories/%E7%AB%9E%E8%B5%9B%E8%AE%BA%E6%96%87/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -590,7 +590,7 @@
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E7%AB%9E%E8%B5%9B%E8%AE%BA%E6%96%87/</loc>
+    <loc>http://example.com/categories/FPGA/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -625,14 +625,14 @@
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/</loc>
+    <loc>http://example.com/categories/%E9%98%A1%E9%99%8C%E8%8C%B6%E6%97%85/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://example.com/categories/%E9%98%A1%E9%99%8C%E8%8C%B6%E6%97%85/</loc>
+    <loc>http://example.com/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
